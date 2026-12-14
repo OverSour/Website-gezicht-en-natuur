@@ -3,7 +3,7 @@ import requests
 import base64
 import pandas as pd
 
-API_URL = "https://your-api-name.onrender.com"
+API_URL = "https://smart-industry-api.onrender.com"
 
 st.set_page_config(
     page_title="Foto controle",
