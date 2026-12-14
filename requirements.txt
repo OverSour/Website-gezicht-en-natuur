@@ -1,0 +1,10 @@
+fastapi
+uvicorn
+python-multipart
+streamlit
+requests
+numpy
+opencv-contrib-python==4.10.0.84
+tensorflow
+pandas
+matplotlib
