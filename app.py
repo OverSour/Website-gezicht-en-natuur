@@ -3,6 +3,8 @@ import requests
 import base64
 import pandas as pd
 
+API_URL = "https://your-api-name.onrender.com"
+
 st.set_page_config(
     page_title="Foto controle",
     page_icon="📷"
@@ -44,7 +46,7 @@ with tab1:
 
                 try:
                     antwoord = requests.post(
-                        "http://127.0.0.1:8000/beoordeel",
+                        f"{API_URL}/beoordeel",
                         files={
                             "foto": (
                                 foto.name,
@@ -149,7 +151,7 @@ with tab2:
 
                 try:
                     antwoord = requests.post(
-                        "http://127.0.0.1:8000/kleur",
+                        f"{API_URL}/kleur",
                         params={"verwacht": verwacht},
                         files={
                             "foto": (
