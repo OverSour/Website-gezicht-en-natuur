@@ -2,6 +2,7 @@ import streamlit as st
 import requests
 import base64
 import pandas as pd
+import matplotlib.pyplot as plt
 
 API_URL = "https://smart-industry-api.onrender.com"
 
@@ -178,17 +179,46 @@ with tab2:
                         else:
                             st.error(resultaat["bericht"])
 
+
                         st.subheader("Kleurverdeling")
-
+                        
                         verdeling = resultaat["kleurverdeling"]
+                        
+                        # De 16 bins per kleurkanaal
+                        bins = range(16)
+                        
+                        # Maak de grafiek
+                        fig, ax = plt.subplots(figsize=(10, 5))
+                        
+                        # Teken de drie kleurverdelingen
+                        ax.plot(bins, verdeling[0:16],
+                                color="red", label="Rood")
+                        
+                        ax.plot(bins, verdeling[16:32],
+                                color="green", label="Groen")
+                        
+                        ax.plot(bins, verdeling[32:48],
+                                color="blue", label="Blauw")
+                        
+                        # Namen van de assen
+                        ax.set_xlabel("Kleurintensiteit (bin)")
+                        ax.set_ylabel("Proportie pixels")
+                        
+                        # Titel en legenda
+                        ax.set_title("RGB-kleurverdeling")
+                        ax.legend()
+                        
+                        # Alle 16 bins tonen op de x-as
+                        ax.set_xticks(range(16))
+                        
+                        # Raster toevoegen
+                        ax.grid(True, alpha=0.3)
+                        
+                        # Grafiek tonen in Streamlit
+                        st.pyplot(fig)
+                        
+                        plt.close(fig)
 
-                        grafiek_data = pd.DataFrame({
-                            "Rood": verdeling[0:16],
-                            "Groen": verdeling[16:32],
-                            "Blauw": verdeling[32:48]
-                        })
-
-                        st.line_chart(grafiek_data)
 
                         st.subheader("Verschillen per landschap")
 
